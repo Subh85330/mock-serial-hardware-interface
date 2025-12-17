@@ -1,0 +1,21 @@
+<robot name="single_joint_robot">
+  <link name="base"/>
+  <link name="link1"/>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="1.0" lower="-3.14" upper="3.14"/>
+  </joint>
+
+  <ros2_control name="MockSystem" type="system">
+    <hardware>
+      <plugin>mock_serial_hardware/MockHardwareInterface</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+</robot>

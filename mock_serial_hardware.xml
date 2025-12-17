@@ -1,0 +1,10 @@
+<library path="mock_serial_hardware">
+  <class
+    name="mock_serial_hardware/MockHardwareInterface"
+    type="mock_serial_hardware::MockHardwareInterface"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Mock serial hardware interface for a single joint robot.
+    </description>
+  </class>
+</library>
