@@ -60,8 +60,8 @@ ros2 launch mock_serial_hardware mock_system.launch.py
 You should see:  
   ros2_control_node running  
   Hardware interface initialized and activated 
-  Configured and activated joint_state_broadcaster
-  Configured and activated joint_position_controller
+  Configured and activated joint_state_broadcaster  
+  Configured and activated joint_position_controller  
   RViz window opened  
 
 
