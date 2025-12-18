@@ -2,21 +2,7 @@
 
 This package implements a **custom `ros2_control` hardware interface** for a
 **single-joint robot** that communicates with a **mock serial motor driver**.
-It is intended for development, testing, and interview-style demonstrations
-when physical hardware is not available.
-
-The system integrates with standard ROS 2 controllers and can be visualized in RViz.
-
----
-
-## Features
-
-- Custom `hardware_interface::SystemInterface`
-- Mock serial motor driver implemented in C++
-- Byte-level command/feedback simulation
-- Compatible with standard ROS 2 controllers
-- Supports RViz visualization
-- Designed for ROS 2 Humble and Jazzy
+The system integrates with standard ROS 2 controllers and can be visualized in RViz2.
 
 ---
 
@@ -24,13 +10,6 @@ The system integrates with standard ROS 2 controllers and can be visualized in R
 
 ### Operating System
 - Ubuntu 22.04 (ROS 2 Humble)
-- Ubuntu 24.04 (ROS 2 Jazzy)
-
-### ROS 2 Installation
-Install ROS 2 following the official instructions:
-
-- Humble: https://docs.ros.org/en/humble/Installation.html  
-- Jazzy: https://docs.ros.org/en/jazzy/Installation.html  
 
 ### Required ROS Packages
 
@@ -44,3 +23,59 @@ sudo apt install \
   ros-humble-joint-trajectory-controller \
   ros-humble-xacro \
   ros-humble-rviz2
+```
+
+
+## Workspace Setup
+Create a ROS 2 workspace if you don’t already have one:
+```bash
+mkdir -p ~/ros_ws2/src
+cd ~/ros_ws2/src
+```
+Clone or copy this package into the src directory:
+```bash
+cd ~/ros_ws2/src
+git clone https://github.com/Subh85330/mock-serial-hardware-interface.git
+```
+## Build Instructions
+Source your ROS 2 environment:
+```bash
+source /opt/ros/humble/setup.bash
+```
+Build the package:
+```bash
+cd ~/ros_ws2
+colcon build --packages-select mock_serial_hardware
+```
+Source the workspace:
+```bash
+source install/setup.bash
+```
+
+## Launching the System
+Launch the ros2_control system, robot_state_publisher, and RViz:
+```bash
+ros2 launch mock_serial_hardware mock_system.launch.py
+```
+You should see:  
+ros2_control_node running  
+Hardware interface initialized and activated  
+RViz window opened  
+
+## Sending a Command
+Move the joint using a trajectory command:
+```bash
+ros2 topic pub /joint_position_controller/joint_trajectory \
+trajectory_msgs/msg/JointTrajectory "
+joint_names: ['joint1']
+points:
+- positions: [1.0]
+  time_from_start: {sec: 2}
+"
+```
+
+
+## RViz2 Visualization Setting already saved and automatically launches with the launch file
+Set Fixed Frame to base  
+Added RobotModel and set description robot_description  
+Added TF  
