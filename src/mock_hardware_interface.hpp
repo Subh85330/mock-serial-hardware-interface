@@ -41,4 +41,4 @@ private:
   double hw_command_{0.0};
 };
 
-}  // namespace mock_serial_hardware
+}  

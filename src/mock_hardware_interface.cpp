@@ -77,7 +77,7 @@ namespace mock_serial_hardware
         return hardware_interface::return_type::OK;
     }
 
-} // namespace mock_serial_hardware
+} 
 
 PLUGINLIB_EXPORT_CLASS(
     mock_serial_hardware::MockHardwareInterface,
