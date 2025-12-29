@@ -7,6 +7,7 @@ The system integrates with standard ROS 2 controllers and can be visualized in R
 <p align="center">
   <img src="assets/images/mock_driver.gif" width="80%">
 </p>
+
 ---
 
 ## Prerequisites
