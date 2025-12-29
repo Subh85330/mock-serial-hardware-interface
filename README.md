@@ -4,6 +4,10 @@ This package implements a **custom `ros2_control` hardware interface** for a
 **single-joint robot** that communicates with a **mock serial motor driver**.
 The system integrates with standard ROS 2 controllers and can be visualized in RViz2.
 
+<p align="center">
+  <img src="assets/images/mock_driver.gif" width="80%">
+</p>
+
 ---
 
 ## Prerequisites
@@ -63,7 +67,13 @@ You should see:
   Configured and activated joint_state_broadcaster  
   Configured and activated joint_position_controller  
   RViz window opened  
+<p align="center">
+  <img src="assets/images/ros2_launch_cmd.png" width="80%" height="80%">
+</p>
 
+<p align="center">
+  <img src="assets/images/rviz2.png" width="80%" height="80%">
+</p>
 
 ## Sending a Command
 Move the joint using a trajectory command:
@@ -76,8 +86,6 @@ points:
   time_from_start: {sec: 2}
 "
 ```
-
-
 ## RViz2 Visualization Setting already saved and automatically launches with the launch file
 Set Fixed Frame to base  
 Added RobotModel and set description robot_description  
