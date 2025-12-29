@@ -37,8 +37,8 @@ public:
 private:
   MockSerialDriver driver_;
   std::string HW_IF_POSITION{"Position"};
-  double hw_position_{0.0};
-  double hw_command_{0.0};
+  double hw_position_[2]{0.0,0.0};
+  double hw_command_[2]{0.0,0.0};
 };
 
 }  

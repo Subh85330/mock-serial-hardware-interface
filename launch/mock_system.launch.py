@@ -10,7 +10,7 @@ def generate_launch_description():
         PathJoinSubstitution([
             FindPackageShare('mock_serial_hardware'),
             'urdf',
-            'single_joint.urdf.xacro'
+            'two_joint.urdf.xacro'
         ])
     ])
 
@@ -60,7 +60,7 @@ def generate_launch_description():
             PathJoinSubstitution([
                 FindPackageShare('mock_serial_hardware'),
                 'rviz',
-                'robot.rviz'
+                'RR_joint_robot.rviz'
             ])
         ],
         output='screen'

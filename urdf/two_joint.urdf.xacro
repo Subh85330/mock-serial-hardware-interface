@@ -1,0 +1,36 @@
+<robot name="two_joint_robot">
+  <link name="base"/>
+
+  <link name="link1"/>
+  <joint name="joint1" type="revolute">
+    <parent link="base"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="1.0" lower="-3.14" upper="3.14"/>
+  </joint>
+
+  <link name="link2"/>
+  <joint name="joint2" type="revolute">
+     <parent link="link1"/>
+     <child link="link2"/>
+     <origin xyz="0 0 1"/>
+     <axis xyz="0 1 0"/>
+     <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+
+
+  <ros2_control name="MockSystem" type="system">
+    <hardware>
+      <plugin>mock_serial_hardware/MockHardwareInterface</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+
+</robot>

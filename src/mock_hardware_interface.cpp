@@ -10,8 +10,8 @@ namespace mock_serial_hardware
         if (SystemInterface::on_init(info) != CallbackReturn::SUCCESS)
             return CallbackReturn::ERROR;
 
-        hw_position_ = 0.0;
-        hw_command_ = 0.0;
+        // hw_position_ = 0.0;
+        // hw_command_ = 0.0;
         return CallbackReturn::SUCCESS;
     }
 
@@ -41,12 +41,13 @@ namespace mock_serial_hardware
     MockHardwareInterface::export_state_interfaces()
     {
         std::vector<hardware_interface::StateInterface> state_interfaces;
-
-        state_interfaces.emplace_back(
-            info_.joints[0].name,
-            "position",
-            &hw_position_);
-
+        for (size_t i = 0; i < 2; i++)
+        {
+            state_interfaces.emplace_back(
+                info_.joints[i].name,
+                "position",
+                &hw_position_[i]);
+        }
         return state_interfaces;
     }
 
@@ -54,30 +55,31 @@ namespace mock_serial_hardware
     MockHardwareInterface::export_command_interfaces()
     {
         std::vector<hardware_interface::CommandInterface> command_interfaces;
-
-        command_interfaces.emplace_back(
-            info_.joints[0].name,
-            "position",
-            &hw_command_);
-
+        for (size_t i = 0; i < 2; i++)
+        {
+            command_interfaces.emplace_back(
+                info_.joints[i].name,
+                "position",
+                &hw_command_[i]);
+        }
         return command_interfaces;
     }
 
     hardware_interface::return_type
     MockHardwareInterface::read(const rclcpp::Time &, const rclcpp::Duration &)
     {
-        hw_position_ = driver_.readPosition();
+        for(int i=0; i<2; i++) hw_position_[i] = driver_.readPosition(i);
         return hardware_interface::return_type::OK;
     }
 
     hardware_interface::return_type
     MockHardwareInterface::write(const rclcpp::Time &, const rclcpp::Duration &)
     {
-        driver_.writeCommand(hw_command_);
+        for(int i=0; i<2; i++) driver_.writeCommand(i, hw_command_[i]);
         return hardware_interface::return_type::OK;
     }
 
-} 
+}
 
 PLUGINLIB_EXPORT_CLASS(
     mock_serial_hardware::MockHardwareInterface,
